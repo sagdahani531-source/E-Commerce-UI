@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Premium Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Luxe</div>
+  <nav>
+    <a href="#">Collection</a>
+    <a href="#">New In</a>
+    <a href="#">About</a>
+  </nav>
+  <div class="header-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">✦ New Collection 2026</div>
+    <h1>Crafted for the <em>Bold</em> & Beautiful</h1>
+    <p>Discover our curated selection of premium pieces designed for those who appreciate the finer things in life.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.querySelector('.products-section').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-secondary">View Lookbook</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-img-emoji">👜</div>
+      <div class="hero-badge">✦ Limited Edition</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">2K+</div><div class="stat-label">Products</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Brands</div></div>
+  <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Shipping</div></div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProducts('all', this)">All Items</button>
+  <button class="filter-btn" onclick="filterProducts('bags', this)">Bags</button>
+  <button class="filter-btn" onclick="filterProducts('watches', this)">Watches</button>
+  <button class="filter-btn" onclick="filterProducts('shoes', this)">Shoes</button>
+  <button class="filter-btn" onclick="filterProducts('jewelry', this)">Jewelry</button>
+  <button class="filter-btn" onclick="filterProducts('fragrance', this)">Fragrance</button>
+</div>
+
+<section class="products-section">
+  <div class="section-header">
+    <div class="section-title">Featured Collection</div>
+    <div class="section-sub" id="productCount">12 Items</div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <div class="cart-total-label">Total</div>
+      <div class="cart-total-price" id="cartTotal">$0</div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
